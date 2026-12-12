@@ -152,7 +152,8 @@ def on_batch(state, batch):
         if cap < MIN_BUY:
             continue
         mom = momentum(mint, slot)
-        if mom is None or mom < MOMENTUM_MIN:
+        if mom is None or mom < MOMENTUM_MIN or mom > 2.5:
+            # >2.5x over the lookback is a blow-off top, not a scalp entry
             continue
         if not flow_ok(mint):
             continue
